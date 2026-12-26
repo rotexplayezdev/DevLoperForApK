@@ -5,16 +5,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract Android project
+        run: |
+          unzip -o ApkDevTools-v8.zip -d .
+          test -f settings.gradle.kts
+          test -f app/build.gradle.kts
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+        with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+        with: { gradle-version: '8.9' }
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: ApkDevTools-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: ApkDevTools-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
